@@ -62,6 +62,7 @@ namespace Types {
         Disease = "Disease",
         Strife = "Strfe",
         Incarna = "Incarna",
+        Deeps = "Deeps",
     }
 
     export type TargetType = Land | TargetSpirit | TargetProperty;
@@ -169,6 +170,7 @@ namespace Types {
         Minor = "Minor Power",
         Major = "Major Power",
         Unique = "Unique Power",
+        Aspect = "Aspect Power",
     }
 
     export enum FearType {
@@ -188,7 +190,11 @@ namespace Types {
         StillHealthyIsland = "Still-Healthy Island (for now)",
     }
 
-    export type CardType = PowerDeckType | FearType | EventType | EventType[] | BlightType;
+    export enum AspectType {
+        Aspect = "Aspect",
+    }
+
+    export type CardType = PowerDeckType | FearType | EventType | EventType[] | BlightType | AspectType;
 
     export enum Adversary {
         KingdomOfFrance = "Kingdom of France",
@@ -211,6 +217,11 @@ namespace Types {
         Blighted,
     }
 
+    export enum CardOrientation {
+        Horizontal,
+        Vertical,
+    }
+
     function powerToColor(type: PowerDeckType) {
         switch (type) {
             case PowerDeckType.Minor:
@@ -218,9 +229,58 @@ namespace Types {
             case PowerDeckType.Major:
                 return "rgba(255, 255, 0, 0.25)";
             case PowerDeckType.Unique:
+            case PowerDeckType.Aspect:
                 return "rgba(0, 128, 0, 0.25)";
             default:
                 return assertNever(type);
+        }
+    }
+
+    export class SpecialRule {
+        constructor(public name: string, public description: string) { }
+
+        public toString(): string {
+            return "<b>" + this.name + "</b>: " + this.description;
+        }
+    }
+
+    export class PowerTier {
+        constructor(public elements: string, public effect: string) { }
+
+        public toString(): string {
+            return "<b>" + this.elements + "</b>: " + this.effect;
+        }
+    }
+
+    export class InnatePower {
+        constructor(public name: string, public speed: Speed, public range: Ranges | null, public target: Target,
+            public tiers: (string | PowerTier)[]) { }
+
+        getTarget(): string {
+            if (!this.target) {
+                return "";
+            }
+            else if (Array.isArray(this.target)) {
+                if (this.target == LandAny) {
+                    return "Any land";
+                } else {
+                    return (this.target as TargetType[]).join(", ");
+                }
+            } else {
+                return this.target;
+            }
+        }
+
+        public toString(): string {
+            const range = this.range ? `; Range: ${this.range.toString()}` : "";
+            const target = this.target ? `; Target: ${this.getTarget()})` : "";
+            let text = "<b>" + this.name + "</b> (" + this.speed + range + target + "<ul>";
+
+            for (const tier of this.tiers) {
+                text += "<li>" + tier.toString() + "</li>";
+            }
+
+            return text + "</ul>";
         }
     }
 
@@ -337,7 +397,7 @@ namespace Types {
             return this.getImageFolder() + name
                 .toLowerCase()
                 .replace(/ /g, "_")
-                .replace(/[^a-z_]/g, "");
+                .replace(/[^a-z0-9_]/g, "");
         }
 
         // scale font of cardbacks to fit size
@@ -451,6 +511,18 @@ namespace Types {
 
         getFaqTag(): string {
             return (<string> this.name) + " (" + this.spirit + ")";
+        }
+    }
+
+    export class AspectPowerCard extends PowerCard {
+        constructor(set: ProductSet, public spirit: Spirit, public aspect: string, name: string, cost: number, speed: Speed,
+            range: Ranges | null, target: Target, elements: Elements[],
+            artist: string, description: string) {
+            super(set, PowerDeckType.Aspect, name, cost, speed, range, target, elements, artist, description);
+        }
+
+        getType(): string {
+            return this.type + ": " + this.spirit + " (" + this.aspect + ")";
         }
     }
 
@@ -728,6 +800,51 @@ namespace Types {
         }
     }
 
+    export class Aspect extends Card {
+        constructor(set: ProductSet, name: string, public spirit: Spirit, _orientation: CardOrientation,
+            public setupChanges: string[], public specialRules: SpecialRule[], public innatePower?: InnatePower) {
+            super(set, AspectType.Aspect, name);
+        }
+
+        getFrontOverlay(): Node | null {
+            return null;
+        }
+
+        getBacksideText(): string {
+            let text = "";
+            text += "<b>Set</b>: " + this.set + "<br/>";
+            text += "<b>Type</b>: " + this.type + ": " + this.spirit + "<br/>";
+            text += "<b>Name</b>: " + this.name + "<br/>";
+            text += "<b>Changes</b>:<ul>";
+            for (const change of this.setupChanges) {
+                text += "<li>" + change + "</li>";
+            }
+            text += "</ul>";
+
+            if (this.specialRules.length > 0) {
+                text += "<b>Special rules</b>:<ul>";
+
+                for (const rule of this.specialRules) {
+                    text += "<li>" + rule.toString() + "</li>";
+                }
+
+                text += "</ul>";
+            }
+
+            if (this.innatePower) {
+                text += "<hr />" + this.innatePower.toString();
+            }
+
+            text += "<a href=\"https://querki.net/u/darker/spirit-island-faq/#!"
+                + encodeURIComponent(<string> this.name + " Aspect (" + this.spirit + ")") + "\" target='_blank'>FAQ</a><br/>";
+
+            return text;
+        }
+
+        getImageFolder(): string {
+            return "imgs/aspects/";
+        }
+    }
 }
 
 function assertNever(value: never): never {

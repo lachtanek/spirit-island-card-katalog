@@ -14,7 +14,7 @@ namespace DB {
     import Adversary = Types.Adversary;
     import BlightCard = Types.BlightCard;
     import BlightType = Types.BlightType;
-    const { PowerCard, ProductSet, Spirit, Speed, Ranges, Source, LandAny, Elements, TargetSpirit, TargetProperty, Land, PowerDeckType, FearCard, FearType, UniquePowerCard } = Types;
+    const { PowerCard, ProductSet, Spirit, Speed, Ranges, Source, LandAny, Elements, TargetSpirit, TargetProperty, Land, PowerDeckType, FearCard, FearType, Aspect, UniquePowerCard, CardOrientation, InnatePower, AspectPowerCard, SpecialRule, PowerTier } = Types;
 
     export enum TokenEvent {
         // Beasts
@@ -1673,5 +1673,292 @@ namespace DB {
         new BlightCard(ProductSet.NatureIncarnate, BlightType.BlightedIsland, "Slow Dissolution of Will", 3, "Immediately: Each Spirit chooses one of Badlands, Beasts or Wilds. (Put some of the chose Tokens next to your Spirit Panel as a reminder.) Each Invader Phase: Each Spirit Replaces 1 Presence with their chosen type of Spirit Token. (The Presence goes to the Destroyed Presence supply.)"),
         new BlightCard(ProductSet.NatureIncarnate, BlightType.StillHealthyIsland, "The Border of Life and Death", 1, "Now and Each Invader Phase (until this card is replaced): Each Spirit with at least 2 Presence on the island Destroys 1 Presence and may discard a Power Card to gain 1 Energy."),
         new BlightCard(ProductSet.NatureIncarnate, BlightType.StillHealthyIsland, "Thriving Crops", 2, "Immediately: On Each Board, Build in 3 lands. (Build Actions in lands without Invaders normally Build 1 Town.)"),
+
+        // Aspects
+        // Promo pack 2
+        new Aspect(ProductSet.Promo2, "Amorphous", Spirit.ShadowsFlickerLikeFlame, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Shadows of the Dahan"],
+            [
+                new SpecialRule("Shadows Partake of Amorphous Space",
+                    "During each Fast phase, you may move 1 of your Presence to an adjacent land, or to a land with Dahan anywhere on the island. During each Slow phase, you may move 1 of your Presence to an adjacent land, or to a land with Dahan anywhere on the island."),
+            ]),
+        new Aspect(ProductSet.Promo2, "Foreboding", Spirit.ShadowsFlickerLikeFlame, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Shadows of the Dahan"],
+            [],
+            new InnatePower("Stretch Out Coils of Foreboding Dread", Speed.Fast, new Ranges(Source.Presence, 2), LandAny, [
+                new PowerTier("2 Air", "Your other Powers may ignore Range when targeting the target land."),
+                new PowerTier("1 Moon", "After an Action generates Fear in target land, including from Destroying Towns/Cities: Push up to 1 Explorer per Fear / 1 Town per 2 Fear. (You may mix-and-match.)"),
+                new PowerTier("2 Fire", "1 Fear"),
+                new PowerTier("2 Moon, 4 Air", "2 Fear."),
+            ])),
+        new Aspect(ProductSet.Promo2, "Immense", Spirit.LightningsSwiftStrike, CardOrientation.Horizontal,
+            [],
+            [
+                new SpecialRule("An Immense Spirit, Towering and Slow",
+                    "Your top Presence track grants you twice as much Energy during the Spirit Phase. Any ongoing modifiers are counted after doubling. Playing Power Cards during the Spirit Phase costs 2 Card Plays instead of 1. (So if you have 3 Card Plays, you will only be able to play 1 Power Card.) If you have any unused Card Plays at the end of the Spirit Phase, gain 1 Element of your choice. For each Major Power you play, gain 2 different Elements of your choice."),
+            ]),
+        new Aspect(ProductSet.Promo2, "Might", Spirit.VitalStrengthOfTheEarth, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Earth's Vitality"],
+            [],
+            new InnatePower("Earth Moves Vigor and Might", Speed.Fast, null, TargetSpirit.Yourself, [
+                new PowerTier("1 Plant", "You may play an additional Power Card by paying 1 Energy plus its cost. (Its Elements apply for the rest of this Innate Power's thresholds.)"),
+                new PowerTier("1 Sun, 2 Earth", "You do +1 Damage with each Damage-dealing Power you use this turn."),
+                new PowerTier("2 Plant, 3 Earth", "You do +1 Damage with each Damage-dealing Power you use this turn."),
+                new PowerTier("1 Sun, 3 Plant", "Gain a Power Card."),
+            ])),
+        new Aspect(ProductSet.Promo2, "Travel", Spirit.RiverSurgesInSunlight, CardOrientation.Horizontal,
+            ["Replaces Special Rule: River's Domain"],
+            [
+                new SpecialRule("Travel on the River's Back",
+                    "After Growth, choose up to 2 Dahan among your lands. Move each of them to any land contiguously connected by your Presence."),
+                new SpecialRule("People Tend to the River, River Tends to the People",
+                    "Your lands with 4 or more Dahan are considered Sacred Site, and have Defend 1."),
+            ]),
+
+        // Jagged Earth
+        new Aspect(ProductSet.JaggedEarth, "Madness", Spirit.ShadowsFlickerLikeFlame, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Shadows of the Dahan"],
+            [
+                new SpecialRule("Shadows Cast a Subtle Madness",
+                    "When you add Presence during Growth, you may also add 1 Strife in that land."),
+                new SpecialRule("Glimpse of the Shadowed Void",
+                    "When your Presence is Destroyed, if Invaders are present, 1 Fear per Presence Destroyed there."),
+            ]),
+        new Aspect(ProductSet.JaggedEarth, "Pandemonium", Spirit.LightningsSwiftStrike, CardOrientation.Horizontal,
+            ["Replaces Innate Power: Thundering Destruction"],
+            [],
+            new InnatePower("Lightning-Torn Skies Incite Pandemonium", Speed.Slow, new Ranges(Source.SacredSite, 1), TargetProperty.Invaders, [
+                new PowerTier("3 Fire, 2 Air", "2 Fear. Add 1 Strife."),
+                new PowerTier("4 Fire, 3 Air", "2 Fear. Add 1 Strife."),
+                new PowerTier("5 Fire, 4 Air, 1 Moon", "3 Fear. Add 1 Strife."),
+                new PowerTier("5 Fire, 5 Air, 2 Moon", "4 Fear. Add 1 Strife."),
+            ])),
+        new Aspect(ProductSet.JaggedEarth, "Reach", Spirit.ShadowsFlickerLikeFlame, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Shadows of the Dahan"],
+            [
+                new SpecialRule("Reach Through Ephemeral Distance",
+                    "Once per turn, you may ignore Range. (This can be during Growth or for a Power - anything for which there's a Range arrow or the word \"Range\" is used. It affects a single Action of yours.)")
+            ]),
+        new Aspect(ProductSet.JaggedEarth, "Resilience", Spirit.VitalStrengthOfTheEarth, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Earth's Vitality"],
+            [
+                new SpecialRule("Anchor the Land's Resilience",
+                    "In lands with your Sacred Site, it takes 8 additional Damage to add Blight to the land. (So, usually, 10 Damage will add Blight. This does not protect Dahan at all; Damage to them is unaffected.)"),
+            ]),
+        new Aspect(ProductSet.JaggedEarth, "Sunshine", Spirit.RiverSurgesInSunlight, CardOrientation.Horizontal,
+            ["Setup Changes: Return Boon of Vigor to the box. Gain 1 Energy."],
+            [],
+            new InnatePower("Boon of Sunshine's Promise", Speed.Fast, null, TargetSpirit.Another, [
+                new PowerTier("2 Sun", "Target Spirit gains Energy equal to 1 less than the highest uncovered number on your Energy track."),
+                new PowerTier("3 Sun, 1 Water", "You also gain that much Energy."),
+                new PowerTier("4 Sun, 2 Water", "Target Spirit may Remove 1 Blight from one of their lands with Dahan."),
+            ])),
+        new Aspect(ProductSet.JaggedEarth, "Wind", Spirit.LightningsSwiftStrike, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Swiftness of Lightning"],
+            [],
+            new InnatePower("Exaltation of the Storm-Wind", Speed.Fast, null, TargetSpirit.Another, [
+                new PowerTier("1 Air", "This turn, you and target Spirit may each make one of your non-Major Slow Powers Fast."),
+                new PowerTier("3 Air", "You and target Spirit each gain +1 Range with all your Powers this turn."),
+                new PowerTier("4 Air, 1 Water", "You and target Spirit may each Push up to 2 Explorers from one of your respective lands."),
+                new PowerTier("5 Air, 2 Water", "Repeat this Power."),
+            ])),
+
+        // Nature Incarnate
+        new Aspect(ProductSet.NatureIncarnate, "Dark Fire", Spirit.ShadowsFlickerLikeFlame, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Shadows of the Dahan", "Setup Changes: Gain Unquenchable Flames (Minor Power)"],
+            [
+                new SpecialRule("Dark and Fire as One",
+                    "You may treat each Moon available to you as being Fire, or vice versa. (Choose during each Action for each Moon/Fire you have.) You may discard or Forget Powers that grant Moon to pay for Fire Choice Events, and vice versa. Growth Bonus: Fire (or Moon)"),
+                new SpecialRule("Frightful Shadows Elude Destruction",
+                    "The first time each Action would destroy your Presence, you may Push 1 of those Presence instead of destroying it."),
+            ]),
+        new Aspect(ProductSet.NatureIncarnate, "Deeps 1", Spirit.OceansHungryGrasp, CardOrientation.Vertical,
+            ["Replaces Innate Power: Pound Ships to Splinters"],
+            [],
+            new InnatePower("Reclaimed by the Deeps", Speed.Slow, new Ranges(Source.Presence, 1), TargetProperty.Deeps, [
+                new PowerTier("2 Water", "1 Damage per Deeps, to Town/City only."),
+                new PowerTier("4 Water, 2 Earth", "If at least 3 Deeps and no Town/City are present: Drown all Explorer/Dahan. Push all but 2 Deeps. Target land permanently becomes part of the Ocean on its board. Flip all remaining Deeps+ they are reminder markers for the expanded Ocean."),
+                new PowerTier("2 Moon, 3 Water", "Repeat this Power in target land or in a land with your Presence."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Deeps 2", Spirit.OceansHungryGrasp, CardOrientation.Vertical,
+            ["Replaces Innate Power: Ocean Breaks the Shore"],
+            [],
+            new InnatePower("Water Eats Away the Deep Roots of Earth", Speed.Slow, new Ranges(Source.Presence, 1), Land.Coastal, [
+                new PowerTier("2 Water", "Add 1 Deeps"),
+                new PowerTier("3 Water", "Add 1 Deeps to a different Coastal land (on any board)."),
+                new PowerTier("3 Moon, 4 Water, 3 Earth", "Add 1 Deeps to a third Coastal land (on any board)."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Encircle", Spirit.SharpFangsBehindTheLeaves, CardOrientation.Vertical,
+            ["Replaces Special Rule: Ally of the Beasts", "Replaces Innate Power: Ranging Hunt"],
+            [
+                new SpecialRule("Pack Hunting",
+                    "Your Powers get +1 Range for targeting lands with Beasts.")
+            ],
+            new InnatePower("Encircle the Unsuspecting Prey", Speed.Slow, new Ranges(Source.Presence, 1), LandAny, [
+                new PowerTier("1 Plant, 2 Animal", "You may Gather 1 Beasts into target or an adjacent land. If you do, 1 Damage in that land."),
+                new PowerTier("1 Moon, 3 Animal", "If at least 2 Beasts are within 1 Range (of target land), 1 Damage."),
+                new PowerTier("1 Moon, 2 Plant, 4 Animal", "For each adjacent land with Beasts, 1 Damage."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Enticing", Spirit.BringerOfDreamsAndNightmares, CardOrientation.Vertical,
+            ["Replaces Innate Power: Night Terrors"],
+            [],
+            new InnatePower("Enticing and Lulling Dreams", Speed.Fast, new Ranges(Source.Presence, 1), LandAny, [
+                new PowerTier("2 Moon, 1 Air", "Each Invader/Dahan does -1 Damage while in target land."),
+                new PowerTier("2 Moon, 2 Animal", "Gather up to 1 Explorer/Town."),
+                new PowerTier("3 Moon, 2 Air, 1 Animal", "Each Invader/Dahan does -1 Damage while in target land."),
+                new PowerTier("4 Moon, 3 Air, 2 Animal", "Gather up to 4 Explorer/Town."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Haven", Spirit.RiverSurgesInSunlight, CardOrientation.Vertical,
+            ["Replaces Innate Power: Massive Flooding"],
+            [],
+            new InnatePower("Call to a Sunlit Haven", Speed.Fast, new Ranges(Source.SacredSite, 0), LandAny, [
+                "E is the highest uncovered number on your Energy track.",
+                new PowerTier("1 Sun, 1 Water", "Defend E."),
+                new PowerTier("1 Sun, 2 Water, 1 Earth", "In an adjacent land with your Presence, Defend E."),
+                new PowerTier("1 Sun, 1 Animal", "In target land or an adjacent land with your Presence, Gather up to E Dahan."),
+                new PowerTier("1 Sun, 1 Water, 2 Plant", "Remove up to E Health worth of Invaders."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Intensify", Spirit.ShiftingMemoryOfAges, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Insights Into The World's Nature"],
+            [
+                new SpecialRule("Intensify Through Understanding",
+                    "You may spend Element Markers to modify your Actions (max. 1 of each Marker per Action): Sun: Add +1 Strife or +1 Badlands; Moon: Remove/Replace +1 piece; Fire: +1 Damage; Air: Use Minor Power Fast; Water: Move +1 piece; Earth: Defend +2; Plant: Add +2 Wilds or +2 Destroyed Presence; Animal: Add +1 Disease or +1 Beasts. Except for Air Element, each modifier applies to 1 land. (The Action must already do that effect there.). Growth Bonus: Moon, Any"),
+            ]),
+        new Aspect(ProductSet.NatureIncarnate, "Lair", Spirit.LureOfTheDeepWilderness, CardOrientation.Vertical,
+            ["Setup: Put your Incarna in an Inland land on your staring board. Remove 3 Presence.", "Replaces Innate Power: Forsake ... and Special Rule: Enthrall ..."],
+            [
+                new SpecialRule("A Single Alluring Lair",
+                    "Invaders/Dahan/Beasts/Presence (of any Spirit) at your Incarna can't move. (You can reposition your Incarna by adding it with your second Growth option instead of adding Presence.) 6 Explorers and 3 Dahan at your Incarna don't participate in Ravage. (They don't deal Damage or take Damage.)")
+            ],
+            new InnatePower("Society Dissolves at the Beckoning Heart", Speed.Fast, null, TargetProperty.Incarna, [
+                new PowerTier("1 Moon", "For every 3 Explorers/Dahan, Downgrade a different Town/City."),
+                new PowerTier("3 Moon, 1 Air", "Gather 1 Explorer/Town and 1 Dahan."),
+                new PowerTier("4 Moon, 1 Air", "Once for every 6 Explorers/Dahan present (at your Incarna): Gather any Invader within Range equal to the amount of Air you have one land towards your Incarna."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Locus 1", Spirit.SerpentSlumberingBeneathTheIsland, CardOrientation.Horizontal,
+            ["Setup: Replace Elemental Aegis with Pull Beneath The Hungry Earth (Minor Power). Put your Incarna and the Presence from the Fire space of your Presence track on your starting board in land #5."],
+            [
+                new SpecialRule("Locus of the Serpent's Regard",
+                    "Spirits with absorbed Presence can use your Presence at your Incarna for targeting. Your Incarna doesn't count towards your Deep Slumber limit. After uncovering the Earth Element space of your Presence track, Empower your Incarna. Growth Bonus: Add/move Incarna to Land with your Presence")
+            ]),
+        new Aspect(ProductSet.NatureIncarnate, "Locus 2", Spirit.SerpentSlumberingBeneathTheIsland, CardOrientation.Vertical,
+            ["Replaces Innate Power: Serpent Wakes in Power"],
+            [],
+            new InnatePower("Strength of the Waking Island", Speed.Fast, null, TargetSpirit.Yourself, [
+                new PowerTier("2 Water, 1 Earth", "After a Spirit uses a land-targeting Power Card, they may Repeat it at your Incarna by paying its cost. (Max. 1 Power Card per turn for each of their absorbed Presence.) You may help pay some or all of this cost. (These Repeats ignore Range and target requirements.)"),
+                new PowerTier("2 Moon, 2 Earth, 1 Plant", "Add 1 Vitality at your Incarna. If a Spirit has 2 or more absorbed Presence, you may instead Add 1 Vitality in one of their lands without Blight."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Mentor", Spirit.ShiftingMemoryOfAges, CardOrientation.Vertical,
+            ["Replaces Special Rule: Long Ages of Knowledge ...", "Replaces Innate Power: Observe the Ever-Changing World"],
+            [
+                new SpecialRule("Past Teachings Spring Forth Unbidden",
+                    "When you gain Power Cards, draw 2 fewer cards (min. 2) and gain 1 more of them (normally draw 2 cards and gain both). (Forget only one Power Card when gaining Major Powers.)")
+            ],
+            new InnatePower("Share Mentorship and Expertise", Speed.Fast, null, TargetSpirit.Another, [
+                new PowerTier("1 Air", "Put a Power Card from your hand or discard into target Spirit's hand."),
+                new PowerTier("3 Air 2 Earth", "Target Spirit may play that Power Card now by paying its cost."),
+                new PowerTier("1 Sun 4 Air 3 Earth", "Target Spirit may Repeat that Power Card once this turn by paying its cost."),
+                new PowerTier("1 Air", "Prepare 1 Element Market matching an Element on that Power Card. Prepare 1 Element Marker of your choice."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Nourishing", Spirit.VitalStrengthOfTheEarth, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Earth's Vitality", "Setup: Replace Year of Perfect Stillness with Voracious Growth (Minor Power)"],
+            [
+                new SpecialRule("Flourish With Nature's Strength",
+                    "After you gain a Major Power, gain a Minor Power.")
+            ],
+            new InnatePower("Imbue With Nourishing Vitality", Speed.Fast, new Ranges(Source.SacredSite, 1), TargetProperty.NoBlight, [
+                new PowerTier("1 Water, 1 Plant", "Gather up to 1 Dahan."),
+                new PowerTier("1 Water, 2 Plant", "Add 1 Vitality."),
+                new PowerTier("1 Water, 1 Earth, 2 Plant", "Each Dahan has +2 Health while in target land. If target land has at least 2 Dahan, Add 1 Dahan."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Regrowth", Spirit.ASpreadOfRampantGreen, CardOrientation.Vertical,
+            ["Replaces Special Rule: Steady Regenerations and Innate Power: All-Enveloping Green", "Setup: Take 13 Broken Presence (Use Scenarion Markers or Presence of another color.)"],
+            [],
+            new InnatePower("Unbelievable Regrowth", Speed.Slow, new Ranges(Source.Presence, 1), [Land.Jungle, Land.Wetland], [
+                new PowerTier("2 Water, 3 Plant", "This Power may target any terrain."),
+                new PowerTier("1 Water, 3 Plant", "Add 1 Broken Presence."),
+                new PowerTier("2 Water, 4 Plant", "Add 1 Broken Presence."),
+                new PowerTier("3 Water, 5 Plant", "Add 1 Broken Presence."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Sparking", Spirit.LightningsSwiftStrike, CardOrientation.Vertical,
+            ["Replaces Innate Power: Thundering Destruction", "Setup: Replace Raging Storm with Smithe the Land with Fulmination"],
+            [],
+            new InnatePower("Gift of the Sparking Sky", Speed.Fast, null, TargetSpirit.Any, [
+                new PowerTier("2 Sun, 5 Fire, 3 Air", "Once this turn, after target Spirit uses a Power that targets a land, they may do 1 Damage to each Invader in that land. (This is their Action and gets all benefits and penalties that apply to their Powers.)"),
+                new PowerTier("2 Fire, 2 Air", "Target Spirit gains a Minor Power."),
+                new PowerTier("1 Sun, 3 Fire, 2 Air", "Target Spirit may play a Power Card by paying its cost. (If you target yourself, its Elements arrive too late to apply to prior thresholds of this Power.)"),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Spreading Hostility", Spirit.KeeperOfTheForbiddenWilds, CardOrientation.Horizontal,
+            ["Replaces rightmost Growth option; Lowers Energy income", "Setup Changes: Gain 1 Energy"],
+            [
+                new SpecialRule("Lands Hostile to Humanity",
+                    "Your Sacred Sites may also count as Badlands. (Choose for each Action.)"),
+                new SpecialRule("Seeds of Teaching Sprout and Grow",
+                    "Energy numbers on your top Presence track are halved (round up)."),
+                new SpecialRule("Implacable and Spreading Enmity",
+                    "Your rightmost (4th) Growth option is replaced with: Gain Fire — Move a Presence within 1 Range — Move a Presence within 1 Range — 1 Damage at Range 0 (This option does not have an Energy cost.)"),
+            ]),
+        new Aspect(ProductSet.NatureIncarnate, "Stranded", Spirit.ShroudOfSilentMist, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Mists Shift and Flow"],
+            [
+                new SpecialRule("Mists Steadily Drift",
+                    "Up to twice during the Fast phase and up to twice during the Slow phase, Push 1 of your Presence. (If helpful, use Scenario Markers to track uses.)"),
+                new SpecialRule("Stranded in the Shifting Mist",
+                    "Once each Fast phase, Isolate one of your lands."),
+            ]),
+        new Aspect(ProductSet.NatureIncarnate, "Tactician", Spirit.Thunderspeaker, CardOrientation.Horizontal,
+            ["Replaces rightmost Growth option"],
+            [
+                new SpecialRule("Adaptable Tactician",
+                    "Your 3rd Growth option is replaced by: Gain Power Card — Add a Presence at Range 0 — Gain 1 Energy — Gain Sun OR Fire ")
+            ]),
+        new Aspect(ProductSet.NatureIncarnate, "Tangles", Spirit.ASpreadOfRampantGreen, CardOrientation.Vertical,
+            ["Replaces Innate Power: Creepers Tear Into Mortar", "Setup: Replace Gift of Proliferation with Belligerent and Aggressive Crops"],
+            [],
+            new InnatePower("Impenetrable Tangles of Greenery", Speed.Fast, new Ranges(Source.Presence, 0), LandAny, [
+                new PowerTier("1 Sun, 2 Plant", "Add 1 Wilds."),
+                new PowerTier("2 Sun, 3 Plant", "Push 1 Explorer."),
+                new PowerTier("2 Sun, 4 Plant", "Isolate target land."),
+                new PowerTier("3 Sun, 5 Plant", "Downgrade 1 City. Add 1 Wilds."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Transforming", Spirit.HeartOfTheWildfire, CardOrientation.Vertical,
+            ["Replaces Innate Power: The Burned Land Regrows"],
+            [
+                new SpecialRule("Transform Rather Than Consume",
+                    "When your Actions would Destroy Cities (including by Damage), instead: 2 Fear. Replace that City with 1 Town and 1 Explorer. Push both Invaders. When your Actions would Destroy Towns (including by Damage), instead: 1 Fear. Replace that Town with 2 Explorers. Push both Invaders. ")
+            ],
+            new InnatePower("Exaltation of the Transforming Flame", Speed.Fast, null, TargetSpirit.Another, [
+                new PowerTier("4 Fire, 1 Plant", "Target Spirit may Forget a Power Card to gain a Power Card and 1 of Any Element. You may do likewise."),
+                new PowerTier("3 Fire, 1 Earth, 2 Plant", "Target Spirit may pay 1 Energy to Replace 1 Blight with 1 Badlands in one of their lands. You may do likewise."),
+                new PowerTier("1 Sun, 3 Fire, 1 Animal", "Target Spirit may Replace 1 Explorer with 1 Beasts in one of their lands. You may do likewise."),
+            ])),
+        new Aspect(ProductSet.NatureIncarnate, "Unconstrained", Spirit.SharpFangsBehindTheLeaves, CardOrientation.Horizontal,
+            ["Replaces Special Rule: Call Forth Predators", "Setup Changes: Do not add a Beast as part of Spirit Setup"],
+            [
+                new SpecialRule("Unconstrained by Ravaged Lands",
+                    "Ranging Hunt (your left Innate Power) may target lands with Blight."),
+                new SpecialRule("Predators Arise",
+                    "Each Spirit Phase, either Prepare 1 Beasts (storing it next to your Spirit Panel) or Add any number of your prepared Beasts to one of your lands."),
+            ]),
+        new Aspect(ProductSet.NatureIncarnate, "Violence", Spirit.BringerOfDreamsAndNightmares, CardOrientation.Vertical,
+            ["Replaces Innate Power: Spirits May Yet Dream", "Setup: Gain 1 Energy. Replace Dreams of the Dahan with Bats Scout for Raids By Darkness (Minor Power)"],
+            [
+                new SpecialRule("Nightmares of Violence and Death",
+                    "Card Plays on your bottom Presence track grant twice as many Plays during the Spirit Phase. These extra Card Plays can only be used for Power Cards with Damage or Destroy instructions. When To Dream a Thousand Deaths generates Fear, generate +1 Fear per affected Explorer/Town (to 1/3/5 Fear for Explorers/Towns/Cities, respectively)."),
+            ]),
+        new Aspect(ProductSet.NatureIncarnate, "Warrior", Spirit.Thunderspeaker, CardOrientation.Vertical,
+            ["Replaces Innate Power: Lead the Furious Assault", "Setup: Replace 1 of your Presence with your Incarna and 1 Dahan", "Replace Manifestation of Power and Glory with Call to Bloodshed (Minor Power)"],
+            [
+                new SpecialRule("Warrior Spirits Raiding Party",
+                    "When your Actions move Dahan and they bring your Incarna, you may deal 1 Damage at your Incarna (max. 1 Damage per Action).")
+            ],
+            new InnatePower("Lead the Warriors to Battle", Speed.Slow, null, [TargetProperty.Incarna, TargetProperty.Dahan], [
+                new PowerTier("1 Sun, 2 Fire", "1 Fear if Towns/Cities are present. 1 Damage."),
+                new PowerTier("3 Sun, 3 Fire", "1 Damage per Dahan."),
+            ])),
+
+        // Aspect unique powers
+        new AspectPowerCard(ProductSet.NatureIncarnate, Spirit.LightningsSwiftStrike, "Sparking", "Smite the Land with Fulmination", 2, Speed.Slow, new Ranges(Source.Presence, 1), LandAny, [Elements.Sun, Elements.Fire, Elements.Air], "David Markiwsky", "1 Damage. Add 1 Badlands."),
+        new AspectPowerCard(ProductSet.NatureIncarnate, Spirit.ASpreadOfRampantGreen, "Tangles", "Belligerent and Aggressive Crops", 1, Speed.Slow, new Ranges(Source.SacredSite, 2), [TargetProperty.Town, TargetProperty.City], [Elements.Sun, Elements.Fire, Elements.Plant], "David Markiwsky", "Add 1 Wilds. 1 Damage, to Town/City only. If there are any adjacent Wilds: 1 Fear. 1 Damage, to Town/City only."),
     ];
 }
