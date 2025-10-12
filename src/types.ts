@@ -123,54 +123,53 @@ namespace Types {
         NatureIncarnate = "Nature Incarnate",
     }
 
-    export enum Unique {
-        ASpreadOfRampantGreen = "Unique Power: A Spread of Rampant Green",
-        BringerOfDreamsAndNightmares = "Unique Power: Bringer of Dreams and Nightmares",
-        LightningsSwiftStrike = "Unique Power: Lightning's Swift Strike",
-        OceansHungryGrasp = "Unique Power: Ocean's Hungry Grasp",
-        RiverSurgesInSunlight = "Unique Power: River Surges in Sunlight",
-        ShadowsFlickerLikeFlame = "Unique Power: Shadows Flicker Like Flame",
-        Thunderspeaker = "Unique Power: Thunderspeaker",
-        VitalStrengthOfTheEarth = "Unique Power: Vital Strength of the Earth",
-        SharpFangsBehindTheLeaves = "Unique Power: Sharp Fangs behind the Leaves",
-        KeeperOfTheForbiddenWilds = "Unique Power: Keeper of the Forbidden Wilds",
-        SerpentSlumberingBeneathTheIsland = "Unique Power: Serpent Slumbering Beneath the Island",
-        HeartOfTheWildfire = "Unique Power: Heart of the Wildfire",
-        FinderOfPathsUnseen = "Unique Power: Finder of Paths Unseen",
-        FracturedDaysSplitTheSky = "Unique Power: Fractured Days Split the Sky",
-        GrinningTricksterStirsUpTrouble = "Unique Power: Grinning Trickster Stirs Up Trouble",
-        LureOfTheDeepWilderness = "Unique Power: Lure of the Deep Wilderness",
-        ManyMindsMoveAsOne = "Unique Power: Many Minds Move as One",
-        ShiftingMemoryOfAges = "Unique Power: Shifting Memory of Ages",
-        ShroudOfSilentMist = "Unique Power: Shroud of Silent Mist",
-        StarlightSeeksItsForm = "Unique Power: Starlight Seeks its Form",
-        StonesUnyieldingDefiance = "Unique Power: Stone's Unyielding Defiance",
-        VengeanceAsABurningPlague = "Unique Power: Vengeance as a Burning Plague",
-        VolcanoLoomingHigh = "Unique Power: Volcano Looming High",
-        DownpourDrenchesTheWorld = "Unique Power: Downpour Drenches the World",
+    export enum Spirit {
+        ASpreadOfRampantGreen = "A Spread of Rampant Green",
+        BringerOfDreamsAndNightmares = "Bringer of Dreams and Nightmares",
+        LightningsSwiftStrike = "Lightning's Swift Strike",
+        OceansHungryGrasp = "Ocean's Hungry Grasp",
+        RiverSurgesInSunlight = "River Surges in Sunlight",
+        ShadowsFlickerLikeFlame = "Shadows Flicker Like Flame",
+        Thunderspeaker = "Thunderspeaker",
+        VitalStrengthOfTheEarth = "Vital Strength of the Earth",
+        SharpFangsBehindTheLeaves = "Sharp Fangs behind the Leaves",
+        KeeperOfTheForbiddenWilds = "Keeper of the Forbidden Wilds",
+        SerpentSlumberingBeneathTheIsland = "Serpent Slumbering Beneath the Island",
+        HeartOfTheWildfire = "Heart of the Wildfire",
+        FinderOfPathsUnseen = "Finder of Paths Unseen",
+        FracturedDaysSplitTheSky = "Fractured Days Split the Sky",
+        GrinningTricksterStirsUpTrouble = "Grinning Trickster Stirs Up Trouble",
+        LureOfTheDeepWilderness = "Lure of the Deep Wilderness",
+        ManyMindsMoveAsOne = "Many Minds Move as One",
+        ShiftingMemoryOfAges = "Shifting Memory of Ages",
+        ShroudOfSilentMist = "Shroud of Silent Mist",
+        StarlightSeeksItsForm = "Starlight Seeks its Form",
+        StonesUnyieldingDefiance = "Stone's Unyielding Defiance",
+        VengeanceAsABurningPlague = "Vengeance as a Burning Plague",
+        VolcanoLoomingHigh = "Volcano Looming High",
+        DownpourDrenchesTheWorld = "Downpour Drenches the World",
         // Horizons
-        DevouringTeethLurkUnderfoot = "Unique Power: Devouring Teeth Lurk Underfoot",
-        EyesWatchFromTheTrees = "Unique Power: Eyes Watch From the Trees",
-        FathomlessMudOfTheSwamp = "Unique Power: Fathomless Mud of the Swamp",
-        RisingHEatOfStoneAndSand = "Unique Power: Rising Heat of Stone and Sand",
-        SunBrightWhirlwind = "Unique Power: Sun-Bright Whirlwind",
+        DevouringTeethLurkUnderfoot = "Devouring Teeth Lurk Underfoot",
+        EyesWatchFromTheTrees = "Eyes Watch From the Trees",
+        FathomlessMudOfTheSwamp = "Fathomless Mud of the Swamp",
+        RisingHEatOfStoneAndSand = "Rising Heat of Stone and Sand",
+        SunBrightWhirlwind = "Sun-Bright Whirlwind",
         // Nature Incarnate
-        BreathOfDarknessDownYourSpine = "Unique Power: Breath of Darkness Down Your Spine",
-        DancesUpEarthquakes = "Unique Power: Dances Up Earthquakes",
-        EmberEyedBehemoth = "Unique Power: Ember-Eyed Behemoth",
-        HearthVigil = "Unique Power: Hearth-Vigil",
-        RelentlessGazeOfTheSun = "Unique Power: Relentless Gaze of the Sun",
-        ToweringRootsOfTheJungle = "Unique Power: Towering Roots of the Jungle",
-        WanderingVoiceKeensDelirium = "Unique Power: Wandering Voice Keens Delirium",
-        WoundedWatersBleeding = "Unique Power: Wounded Waters Bleeding",
+        BreathOfDarknessDownYourSpine = "Breath of Darkness Down Your Spine",
+        DancesUpEarthquakes = "Dances Up Earthquakes",
+        EmberEyedBehemoth = "Ember-Eyed Behemoth",
+        HearthVigil = "Hearth-Vigil",
+        RelentlessGazeOfTheSun = "Relentless Gaze of the Sun",
+        ToweringRootsOfTheJungle = "Towering Roots of the Jungle",
+        WanderingVoiceKeensDelirium = "Wandering Voice Keens Delirium",
+        WoundedWatersBleeding = "Wounded Waters Bleeding",
     }
 
     export enum PowerDeckType {
         Minor = "Minor Power",
         Major = "Major Power",
+        Unique = "Unique Power",
     }
-
-    export type PowerType = Unique | PowerDeckType;
 
     export enum FearType {
         Fear = "Fear",
@@ -189,7 +188,7 @@ namespace Types {
         StillHealthyIsland = "Still-Healthy Island (for now)",
     }
 
-    export type CardType = PowerType | FearType | EventType | EventType[] | BlightType;
+    export type CardType = PowerDeckType | FearType | EventType | EventType[] | BlightType;
 
     export enum Adversary {
         KingdomOfFrance = "Kingdom of France",
@@ -212,52 +211,16 @@ namespace Types {
         Blighted,
     }
 
-    function powerToColor(type: string) {
+    function powerToColor(type: PowerDeckType) {
         switch (type) {
             case PowerDeckType.Minor:
                 return "rgba(50, 50, 50, 0.3)";
             case PowerDeckType.Major:
                 return "rgba(255, 255, 0, 0.25)";
-            case Unique.ASpreadOfRampantGreen:
-            case Unique.BringerOfDreamsAndNightmares:
-            case Unique.LightningsSwiftStrike:
-            case Unique.OceansHungryGrasp:
-            case Unique.RiverSurgesInSunlight:
-            case Unique.ShadowsFlickerLikeFlame:
-            case Unique.Thunderspeaker:
-            case Unique.VitalStrengthOfTheEarth:
-            case Unique.SharpFangsBehindTheLeaves:
-            case Unique.KeeperOfTheForbiddenWilds:
-            case Unique.HeartOfTheWildfire:
-            case Unique.SerpentSlumberingBeneathTheIsland:
-            case Unique.FinderOfPathsUnseen:
-            case Unique.FracturedDaysSplitTheSky:
-            case Unique.GrinningTricksterStirsUpTrouble:
-            case Unique.LureOfTheDeepWilderness:
-            case Unique.ManyMindsMoveAsOne:
-            case Unique.ShiftingMemoryOfAges:
-            case Unique.ShroudOfSilentMist:
-            case Unique.StarlightSeeksItsForm:
-            case Unique.StonesUnyieldingDefiance:
-            case Unique.VengeanceAsABurningPlague:
-            case Unique.VolcanoLoomingHigh:
-            case Unique.DownpourDrenchesTheWorld:
-            case Unique.DevouringTeethLurkUnderfoot:
-            case Unique.EyesWatchFromTheTrees:
-            case Unique.FathomlessMudOfTheSwamp:
-            case Unique.RisingHEatOfStoneAndSand:
-            case Unique.SunBrightWhirlwind:
-            case Unique.BreathOfDarknessDownYourSpine:
-            case Unique.DancesUpEarthquakes:
-            case Unique.EmberEyedBehemoth:
-            case Unique.HearthVigil:
-            case Unique.RelentlessGazeOfTheSun:
-            case Unique.ToweringRootsOfTheJungle:
-            case Unique.WanderingVoiceKeensDelirium:
-            case Unique.WoundedWatersBleeding:
+            case PowerDeckType.Unique:
                 return "rgba(0, 128, 0, 0.25)";
             default:
-                throw new Error();
+                return assertNever(type);
         }
     }
 
@@ -398,14 +361,14 @@ namespace Types {
     }
 
     export class PowerCard extends Card {
-        constructor(set: ProductSet, type: PowerType, name: string, public cost: number, public speed: Speed,
+        constructor(set: ProductSet, type: PowerDeckType, name: string, public cost: number, public speed: Speed,
                     public range: Ranges | null, public target: Target, public elements: Elements[],
                     public artist: string, public description: string) {
             super(set, type, name);
         }
 
         getSearchString(): string {
-            let s = this.set.replace(/&/g, "and") + " " + this.type + " " + this.cost + " " + this.name + " " + this.speed;
+            let s = this.set.replace(/&/g, "and") + " " + this.getType() + " " + this.cost + " " + this.name + " " + this.speed;
             if (this.range != null) {
                 s += " " + this.range.toString().replace(/&/g, "and");
             }
@@ -421,7 +384,7 @@ namespace Types {
         getFrontOverlay(): Node | null {
             let overlay = <HTMLDivElement> document.createElement("div");
             overlay.style.position = "absolute";
-            overlay.style.backgroundColor = powerToColor(<PowerType>this.type);
+            overlay.style.backgroundColor = powerToColor(<PowerDeckType>this.type);
             overlay.style.width = "67%";
             overlay.style.height = "10%";
             overlay.style.left = "27%";
@@ -434,7 +397,7 @@ namespace Types {
         getBacksideText(): string {
             let text = "";
             text += "<b>Set</b>: " + this.set + "<br/>";
-            text += "<b>Type</b>: " + this.type + "<br/>";
+            text += "<b>Type</b>: " + this.getType() + "<br/>";
             text += "<b>Name</b>: " + this.name + "<br/>";
             text += "<b>Cost</b>: " + this.cost + "<br/>";
             text += "<b>Speed</b>: " + this.speed + "<br/>";
@@ -457,15 +420,37 @@ namespace Types {
             text += "<b>Elements</b>: " + this.elements.join(", ") + "<br/>";
             text += "<b>Description</b>: " + this.description + "<br/>";
             text += "<b>Artist</b>: " + this.artist + "<br/>";
-            let type = <PowerType>this.type;
-            const tag = type.startsWith("Unique") ? <string>this.name + " (" + type.substring(14) + ")" : <string>this.name;
             text += "<a href=\"https://querki.net/u/darker/spirit-island-faq/#!"
-                + encodeURIComponent(tag) + "\" target='_blank'>FAQ</a><br/>";
+                + encodeURIComponent(this.getFaqTag()) + "\" target='_blank'>FAQ</a><br/>";
             return text;
+        }
+
+        getType(): string {
+            return <PowerDeckType> this.type;
+        }
+
+        getFaqTag(): string {
+            return <string> this.name;
         }
 
         getImageFolder(): string {
             return "imgs/powers/";
+        }
+    }
+
+    export class UniquePowerCard extends PowerCard {
+        constructor(set: ProductSet, public spirit: Spirit, name: string, cost: number, speed: Speed,
+            range: Ranges | null, target: Target, elements: Elements[],
+            artist: string, description: string) {
+            super(set, PowerDeckType.Unique, name, cost, speed, range, target, elements, artist, description);
+        }
+
+        getType(): string {
+            return this.type + ": " + this.spirit;
+        }
+
+        getFaqTag(): string {
+            return (<string> this.name) + " (" + this.spirit + ")";
         }
     }
 
@@ -745,3 +730,6 @@ namespace Types {
 
 }
 
+function assertNever(value: never): never {
+    throw new Error("Unexpected value: " + value);
+}
