@@ -543,8 +543,8 @@ namespace Types {
     export class FearCard extends Card {
         public description: string;
 
-        constructor(set: ProductSet, type: FearType, public name: string, public level1: string, public level2: string, public level3: string) {
-            super(set, type, name);
+        constructor(set: ProductSet, public name: string, public level1: string, public level2: string, public level3: string) {
+            super(set, FearType.Fear, name);
             // set description for searching
             this.description = level1 + " " + level2 + " " + level3;
         }
