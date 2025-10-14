@@ -196,7 +196,7 @@ namespace Types {
         Aspect = "Aspect",
     }
 
-    export type CardType = PowerDeckType | FearType | EventType | EventType[] | BlightType | AspectType;
+    export type CardType = PowerDeckType | FearType | EventType | BlightType | AspectType;
 
     export enum Adversary {
         KingdomOfFrance = "Kingdom of France",
@@ -572,7 +572,7 @@ namespace Types {
     }
 
     export abstract class EventCard extends Card {
-        constructor(set: ProductSet, type: EventType | EventType[], name: string | string[],
+        constructor(set: ProductSet, type: EventType, name: string | string[],
                     public tokenevent: TokenEvent | null, public dahanevent: DahanEvent | null) {
             super(set, type, name);
         }
@@ -748,7 +748,7 @@ namespace Types {
 
         constructor(set: ProductSet, name: string, adversary: Adversary, event: EventCard) {
             let names = Array.isArray(event.name) ? [name].concat(event.name) : [name, event.name];
-            super(set, [EventType.AdversaryEvent, <EventType>event.type], names, event.tokenevent, event.dahanevent);
+            super(set, EventType.AdversaryEvent, names, event.tokenevent, event.dahanevent);
             this.Inner = event;
             this.adversary = adversary;
             let self = (this as any);
@@ -771,6 +771,15 @@ namespace Types {
             text += "<a href=\"https://querki.net/u/darker/spirit-island-faq/#!"
                 + encodeURIComponent(this.name[0]) + "\" target='_blank'>FAQ: " + this.name[0] + "</a><br/>";
             return text;
+        }
+
+        public getSearchProp(prop: string): string {
+            if (prop === "type") {
+                const types = [this.type, this.Inner.getSearchProp("type")];
+                return types.toString().toLocaleLowerCase();
+            } else {
+                return super.getSearchProp(prop);
+            }
         }
     }
 
