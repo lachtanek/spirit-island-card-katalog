@@ -420,6 +420,18 @@ namespace Types {
                 this.scaleFontSize();
             }
         }
+
+        public getSearchProp(prop: string): string {
+            const value = (this as any)[prop];
+
+            if (value === LandAny) {
+                return "any";
+            } else if (value) {
+                return value.toString().toLowerCase().replace("&", "and");
+            } else {
+                return "";
+            }
+        }
     }
 
     export class PowerCard extends Card {
@@ -760,7 +772,6 @@ namespace Types {
                 + encodeURIComponent(this.name[0]) + "\" target='_blank'>FAQ: " + this.name[0] + "</a><br/>";
             return text;
         }
-
     }
 
     export class BlightCard extends Card {
