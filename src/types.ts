@@ -11,6 +11,7 @@ namespace Types {
         const dummyTerrorLevelEvent = new (TerrorLevelEventCard as any)(null, dummyEventDesc, dummyEventDesc, dummyEventDesc);
         const dummyHealthyBlightedLandEvent = new (HealthyBlightedLandEventCard as any)(null, dummyEventDesc, dummyEventDesc);
         const dummyAdversaryEvent = new (AdversaryEvent as any)(null, null, null, dummyStageEvent);
+        const dummyAspect = new (Aspect as any)(null, null, null, null, null, null, null);
         let props = Object.getOwnPropertyNames(dummyPower)
             .concat(Object.getOwnPropertyNames(dummyFear))
             .concat(Object.getOwnPropertyNames(dummyChoiceEvent))
@@ -18,6 +19,7 @@ namespace Types {
             .concat(Object.getOwnPropertyNames(dummyTerrorLevelEvent))
             .concat(Object.getOwnPropertyNames(dummyHealthyBlightedLandEvent))
             .concat(Object.getOwnPropertyNames(dummyAdversaryEvent))
+            .concat(Object.getOwnPropertyNames(dummyAspect))
             .filter((name) => name.toLowerCase() == name);
         props = [...new Set(props)];
         return props;
@@ -239,7 +241,7 @@ namespace Types {
     export class SpecialRule {
         constructor(public name: string, public description: string) { }
 
-        public toString(): string {
+        public toHtml(): string {
             return "<b>" + this.name + "</b>: " + this.description;
         }
     }
@@ -247,7 +249,7 @@ namespace Types {
     export class PowerTier {
         constructor(public elements: string, public effect: string) { }
 
-        public toString(): string {
+        public toHtml(): string {
             return "<b>" + this.elements + "</b>: " + this.effect;
         }
     }
@@ -271,13 +273,13 @@ namespace Types {
             }
         }
 
-        public toString(): string {
+        public toHtml(): string {
             const range = this.range ? `; Range: ${this.range.toString()}` : "";
             const target = this.target ? `; Target: ${this.getTarget()})` : "";
             let text = "<b>" + this.name + "</b> (" + this.speed + range + target + "<ul>";
 
             for (const tier of this.tiers) {
-                text += "<li>" + tier.toString() + "</li>";
+                text += "<li>" + (tier instanceof PowerTier ? tier.toHtml() : tier) + "</li>";
             }
 
             return text + "</ul>";
@@ -806,6 +808,28 @@ namespace Types {
             super(set, AspectType.Aspect, name);
         }
 
+        getSearchString(): string {
+            let s = this.set.replace(/&/g, "and") + " " + this.type + " " + this.spirit + " " + this.name;
+
+            for (const setupChange of this.setupChanges) {
+                s += setupChange;
+            }
+
+            for (const specialRule of this.specialRules) {
+                s += specialRule.name + " " + specialRule.description;
+            }
+
+            if (this.innatePower) {
+                s += this.innatePower.name;
+
+                for (const tier of this.innatePower.tiers) {
+                    s += (tier instanceof PowerTier ? tier.effect : tier);
+                }
+            }
+
+            return s.toLowerCase();
+        }
+
         getFrontOverlay(): Node | null {
             return null;
         }
@@ -825,14 +849,14 @@ namespace Types {
                 text += "<b>Special rules</b>:<ul>";
 
                 for (const rule of this.specialRules) {
-                    text += "<li>" + rule.toString() + "</li>";
+                    text += "<li>" + rule.toHtml() + "</li>";
                 }
 
                 text += "</ul>";
             }
 
             if (this.innatePower) {
-                text += "<hr />" + this.innatePower.toString();
+                text += "<hr />" + this.innatePower.toHtml();
             }
 
             text += "<a href=\"https://querki.net/u/darker/spirit-island-faq/#!"
