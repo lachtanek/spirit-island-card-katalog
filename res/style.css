@@ -195,14 +195,29 @@ label.select {
 
 #num-results {
     text-align: center;
+    margin-left: 5px;
+    margin-right: 5px;
 }
 
-#result div {
+.category.empty {
+    display: none;
+}
+
+.card {
     flex-grow: 1;
     max-width: 400px;
 }
 
-#result div img {
+.category {
+    padding-bottom: 5px;
+    border-bottom: 1px solid #ddd;
+}
+
+.category h3 {
+    margin-left: 10px;
+}
+
+.card img {
     width: 100%;
 }
 

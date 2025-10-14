@@ -238,6 +238,16 @@ namespace Types {
         }
     }
 
+    export enum Category {
+        POWER_CARD = "power-card",
+        FEAR_CARD = "fear-card",
+        EVENT = "event",
+        BLIGHT_CARD = "blight-card",
+        ASPECT = "aspect",
+    }
+
+    export const CATEGORIES = [Category.POWER_CARD, Category.FEAR_CARD, Category.EVENT, Category.BLIGHT_CARD, Category.ASPECT];
+
     export class SpecialRule {
         constructor(public name: string, public description: string) { }
 
@@ -315,7 +325,7 @@ namespace Types {
 
             let flex = <HTMLDivElement> document.createElement("div");
             this.Flex = flex;
-            flex.classList.add("flex-50", "xs-flex-33", "sm-flex-25", "md-flex-20", "l-flex-15", "xl-flex-12", "xxl-flex-10");
+            flex.classList.add("flex-50", "xs-flex-33", "sm-flex-25", "md-flex-20", "l-flex-15", "xl-flex-12", "xxl-flex-10", "card");
             let container = document.createElement("div");
             this.Container = container;
             container.classList.add("flip-container");
@@ -430,6 +440,20 @@ namespace Types {
                 return value.toString().toLowerCase().replace("&", "and");
             } else {
                 return "";
+            }
+        }
+
+        public getCategory(): Category {
+            if (this instanceof PowerCard) {
+                return Category.POWER_CARD;
+            } else if (this instanceof FearCard) {
+                return Category.FEAR_CARD;
+            } else if (this instanceof EventCard) {
+                return Category.EVENT;
+            } else if (this instanceof BlightCard) {
+                return Category.BLIGHT_CARD;
+            } else {
+                return Category.ASPECT;
             }
         }
     }
