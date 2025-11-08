@@ -198,6 +198,15 @@ namespace Types {
 
     export type CardType = PowerDeckType | FearType | EventType | BlightType | AspectType;
 
+    // values need to correspond to div ids in index.html
+    export enum Category {
+        PowerCard = "power-card",
+        FearCard = "fear-card",
+        Event = "event",
+        BlightCard = "blight-card",
+        Aspect = "aspect",
+    }
+
     export enum Adversary {
         KingdomOfFrance = "Kingdom of France",
     }
@@ -237,16 +246,6 @@ namespace Types {
                 return assertNever(type);
         }
     }
-
-    export enum Category {
-        POWER_CARD = "power-card",
-        FEAR_CARD = "fear-card",
-        EVENT = "event",
-        BLIGHT_CARD = "blight-card",
-        ASPECT = "aspect",
-    }
-
-    export const CATEGORIES = [Category.POWER_CARD, Category.FEAR_CARD, Category.EVENT, Category.BLIGHT_CARD, Category.ASPECT];
 
     export class SpecialRule {
         constructor(public name: string, public description: string) { }
@@ -303,7 +302,8 @@ namespace Types {
         private Container: HTMLDivElement | null = null;
         private Flex: HTMLDivElement | null = null;
 
-        constructor(public set: ProductSet, public type: CardType, public name: string | string[]) {}
+        constructor(public set: ProductSet, public cardCategory: Category, public type: CardType,
+                    public name: string | string[]) {}
 
         getSearchString(): string {
             return Object.keys(this)
@@ -442,27 +442,13 @@ namespace Types {
                 return "";
             }
         }
-
-        public getCategory(): Category {
-            if (this instanceof PowerCard) {
-                return Category.POWER_CARD;
-            } else if (this instanceof FearCard) {
-                return Category.FEAR_CARD;
-            } else if (this instanceof EventCard) {
-                return Category.EVENT;
-            } else if (this instanceof BlightCard) {
-                return Category.BLIGHT_CARD;
-            } else {
-                return Category.ASPECT;
-            }
-        }
     }
 
     export class PowerCard extends Card {
         constructor(set: ProductSet, type: PowerDeckType, name: string, public cost: number, public speed: Speed,
                     public range: Ranges | null, public target: Target, public elements: Elements[],
                     public artist: string, public description: string) {
-            super(set, type, name);
+            super(set, Category.PowerCard, type, name);
         }
 
         getSearchString(): string {
@@ -568,7 +554,7 @@ namespace Types {
         public description: string;
 
         constructor(set: ProductSet, public name: string, public level1: string, public level2: string, public level3: string) {
-            super(set, FearType.Fear, name);
+            super(set, Category.FearCard, FearType.Fear, name);
             // set description for searching
             this.description = level1 + " " + level2 + " " + level3;
         }
@@ -598,7 +584,7 @@ namespace Types {
     export abstract class EventCard extends Card {
         constructor(set: ProductSet, type: EventType, name: string | string[],
                     public tokenevent: TokenEvent | null, public dahanevent: DahanEvent | null) {
-            super(set, type, name);
+            super(set, Category.Event, type, name);
         }
 
         getImageFolder(): string {
@@ -811,7 +797,7 @@ namespace Types {
         public description: string;
 
         constructor(set: ProductSet, type: BlightType, public name: string, public blightPerPlayer: number, public effect: string) {
-            super(set, type, name);
+            super(set, Category.BlightCard, type, name);
             // set description for searching
             let condition;
             switch (type) {
@@ -849,7 +835,7 @@ namespace Types {
     export class Aspect extends Card {
         constructor(set: ProductSet, name: string, public spirit: Spirit, _orientation: CardOrientation,
             public setupChanges: string[], public specialRules: SpecialRule[], public innatePower?: InnatePower) {
-            super(set, AspectType.Aspect, name);
+            super(set, Category.Aspect, AspectType.Aspect, name);
         }
 
         getSearchString(): string {

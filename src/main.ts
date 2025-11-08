@@ -9,8 +9,7 @@ type Card = Types.Card;
 const Card = Types.Card;
 
 const CARDS = DB.CARDS;
-const EXTRA_CARDS: HTMLDivElement[] = [];
-const EXTRA_CARDS_PER_CATEGORY = 10;
+const CATEGORIES = Object.keys(Types.Category).map((k: keyof typeof Types.Category) => Types.Category[k]);
 
 // https://www.poftut.com/get-query-string-url-javascript/
 function getParameterByName(name: string) {
@@ -37,13 +36,6 @@ document.addEventListener("DOMContentLoaded", () => {
     const search = <HTMLInputElement> document.getElementById("search");
     const sort = <HTMLSelectElement> document.getElementById("sort");
     const order = <HTMLDivElement> document.getElementById("arrow");
-
-    for (let i = 0; i < EXTRA_CARDS_PER_CATEGORY * Types.CATEGORIES.length; i++) {
-        let flex = <HTMLDivElement> document.createElement("div");
-        flex.classList.add("flex-50", "xs-flex-33", "sm-flex-25", "md-flex-20", "l-flex-15", "xl-flex-12", "xxl-flex-10");
-        flex.style.height = "0px";
-        EXTRA_CARDS.push(flex);
-    }
 
     body.onresize = () => CARDS.forEach(c => c.onresize());
     body.onkeypress = e => {
@@ -111,9 +103,9 @@ function update() {
         return propa === propb ? 0 : (propa < propb ? st : gt);
     });
 
-    for (const [idx, category] of Types.CATEGORIES.entries()) {
-        const categoryCards = cards.filter(card => card.getCategory() === category);
-        const categoryResults = document.getElementById(category.toLowerCase().replace(" ", "-"))!;
+    for (const category of CATEGORIES) {
+        const categoryCards = cards.filter(card => card.cardCategory === category);
+        const categoryResults = document.getElementById(category)!;
 
         if (categoryCards.length === 0) {
             categoryResults.parentElement!.classList.add("empty");
@@ -129,11 +121,6 @@ function update() {
 
         for (const card of categoryCards) {
             categoryResults.appendChild(card.getCardFlexElement());
-        }
-
-        // add a few extra to make sure that the trailing line is full as well
-        for (let i = EXTRA_CARDS_PER_CATEGORY * idx; i < EXTRA_CARDS_PER_CATEGORY * (idx + 1); i++) {
-            categoryResults.appendChild(EXTRA_CARDS[i]);
         }
     }
 }

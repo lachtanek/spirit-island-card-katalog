@@ -203,14 +203,29 @@ label.select {
     display: none;
 }
 
+.card-grid {
+    display: flex;
+    flex-flow: wrap;
+    justify-content: left;
+    gap: 0;
+}
+
 .card {
-    flex-grow: 1;
     max-width: 400px;
 }
 
+@supports ( display: grid ) {
+    .card-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(clamp(200px, 20vw, 400px), 1fr));
+        gap: 0;
+        justify-content: initial;
+    }
+}
+
 .category {
-    padding-bottom: 5px;
-    border-bottom: 1px solid #ddd;
+    padding-bottom: 1rem;
+    border-top: 1px solid #ddd;
 }
 
 .category h3 {
@@ -229,15 +244,6 @@ label.select {
 .row {
     flex-flow: row;
 }
-.column {
-    flex-flow: column;
-}
-.wrap {
-    flex-flow: wrap;
-}
 .flex-start {
     justify-content: flex-start;
-}
-.flex-end {
-    justify-content: flex-end;
 }
