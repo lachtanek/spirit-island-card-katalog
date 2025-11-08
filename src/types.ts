@@ -325,7 +325,7 @@ namespace Types {
 
             let flex = <HTMLDivElement> document.createElement("div");
             this.Flex = flex;
-            flex.classList.add("flex-50", "xs-flex-33", "sm-flex-25", "md-flex-20", "l-flex-15", "xl-flex-12", "xxl-flex-10", "card");
+            flex.classList.add("card");
             let container = document.createElement("div");
             this.Container = container;
             container.classList.add("flip-container");
